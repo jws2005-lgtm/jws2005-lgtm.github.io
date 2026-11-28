@@ -18,7 +18,7 @@
 
     .hero {
       width: 100vw;
-      height: 100vh;
+      min-height: 100vh;
       background-image: url('images/carl-wang-OCe8cTGymSQ-unsplash.jpg');
       background-size: cover;
       background-position: center;
@@ -109,6 +109,71 @@
       color: rgba(255,255,255,0.85);
     }
 
+    .early-access {
+      position: relative;
+      z-index: 2;
+      margin-top: 32px;
+      max-width: 520px;
+      padding: 24px;
+      border: 1px solid rgba(255,255,255,0.25);
+      border-radius: 16px;
+      background: rgba(0,0,0,0.55);
+      backdrop-filter: blur(12px);
+      box-sizing: border-box;
+    }
+
+    .early-access h2 {
+      margin: 0 0 10px;
+      font-size: clamp(1.5rem, 3vw, 2.25rem);
+    }
+
+    .early-access p {
+      margin: 0 0 16px;
+      font-size: 1rem;
+      line-height: 1.5;
+    }
+
+    .early-access-form {
+      display: flex;
+      gap: 10px;
+    }
+
+    .early-access input[type="email"] {
+      flex: 1;
+      min-width: 0;
+      padding: 13px 14px;
+      border: 1px solid rgba(255,255,255,0.35);
+      border-radius: 8px;
+      background: white;
+      color: #111;
+      font: inherit;
+    }
+
+    .early-access button {
+      padding: 13px 18px;
+      border: 0;
+      border-radius: 8px;
+      background: white;
+      color: #111;
+      font: inherit;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .early-access button:hover {
+      background: #e8e8e8;
+    }
+
+    @media (max-width: 600px) {
+      .hero {
+        align-items: center;
+      }
+
+      .early-access-form {
+        flex-direction: column;
+      }
+    }
+
     @keyframes fadeUp {
       from {
         opacity: 0;
@@ -129,24 +194,43 @@
       <h1>Overview Effect Technologies</h1>
       <div>
         <h2>A new journey begins</h2>
-          <p>
+        <p>
           Humanity stands at the edge of a new era — where technology,
           imagination, and exploration reshape the future of our world.
-          </p>
+        </p>
       </div>
       <p>
         Explore the future beyond the horizon.
       </p>
-      
+
+      <section class="early-access" aria-labelledby="early-access-heading">
+        <h2 id="early-access-heading">Get early access</h2>
+        <p>Join the journey and be among the first to hear about upcoming releases.</p>
+        <form class="early-access-form" action="mailto:myemail@www.com" method="post" enctype="text/plain">
+          <label for="early-access-email" hidden>Email address</label>
+          <input
+            id="early-access-email"
+            type="email"
+            name="email"
+            placeholder="Email address"
+            autocomplete="email"
+            required
+          >
+          <button type="submit">Join</button>
+        </form>
+      </section>
     </div>
   </section>
+
+  <!--
+  <div class="qr-section">
+    <img
+      class="qr-image"
+      src="images/Screenshot 2026-05-07 082957.png"
+      alt="QR Code"
+    >
+    <div class="qr-text">Scan to download the new app</div>
+  </div>
+  -->
 </body>
 </html>
-      <!--<div class="qr-section">
-        <img
-          class="qr-image"
-          src="images/Screenshot 2026-05-07 082957.png"
-          alt="QR Code"
-          />
-        <div class="qr-text">Scan to download the new app</div>
-      </div>-->
