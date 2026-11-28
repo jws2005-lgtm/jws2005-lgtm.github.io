@@ -1,236 +1,146 @@
-<!DOCTYPE html>
-<html>
+<!doctype html>
+<html lang="en">
 <head>
-  <title>Overview Effect Technologies</title>
-
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-
-  <style>
-    html, body {
-      margin: 0;
-      padding: 0;
-      font-family: Inter, system-ui, sans-serif;a
-      background: black;
-      color: white;
-      overflow-x: hidden;
-    }
-
-    .hero {
-      width: 100vw;
-      min-height: 100vh;
-      background-image: url('images/carl-wang-OCe8cTGymSQ-unsplash.jpg');
-      background-size: cover;
-      background-position: center;
-      background-repeat: no-repeat;
-      position: relative;
-      display: flex;
-      align-items: flex-end;
-      padding: 6vw;
-      box-sizing: border-box;
-    }
-
-    .hero::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background:
-        linear-gradient(
-          to top,
-          rgba(0,0,0,0.82) 0%,
-          rgba(0,0,0,0.35) 45%,
-          rgba(0,0,0,0.05) 100%
-        );
-    }
-
-    .content {
-      position: relative;
-      z-index: 1;
-      max-width: 1400px;
-      animation: fadeUp 2.5s ease;
-    }
-
-    .content h1 {
-      font-size: clamp(3rem, 8vw, 7rem);
-      font-weight: 700;
-      letter-spacing: -0.05em;
-      margin: 0;
-      line-height: 0.95;
-    }
-
-    .content p {
-      margin-top: 20px;
-      font-size: clamp(1rem, 2vw, 1.4rem);
-      line-height: 1.7;
-      color: rgba(255,255,255,0.9);
-    }
-
-    /* QR section */
-    .qr-section {
-      margin-top: 40px;
-      display: flex;
-      flex-direction: column;
-      align-items: flex-start;
-      gap: 16px;
-    }
-
-    .qr-image {
-      width: 140px;
-      height: 140px;
-      object-fit: cover;
-      border: 8px solid white;
-      border-radius: 12px;
-      box-shadow: 0 10px 40px rgba(0,0,0,0.45);
-    }
-
-    .qr-text {
-      font-size: 1rem;
-      letter-spacing: 0.02em;
-      color: rgba(255,255,255,0.92);
-    }
-
-    .section {
-      min-height: 100vh;
-      padding: 120px 10vw;
-      background: #050505;
-      display: flex;
-      align-items: center;
-    }
-
-    .section h2 {
-      font-size: clamp(2rem, 5vw, 4rem);
-      margin-bottom: 20px;
-    }
-
-    .section p {
-      font-size: 1.2rem;
-      line-height: 1.8;
-      max-width: 700px;
-      color: rgba(255,255,255,0.85);
-    }
-
-    .early-access {
-      position: relative;
-      z-index: 2;
-      margin-top: 32px;
-      max-width: 520px;
-      padding: 24px;
-      border: 1px solid rgba(255,255,255,0.25);
-      border-radius: 16px;
-      background: rgba(0,0,0,0.55);
-      backdrop-filter: blur(12px);
-      box-sizing: border-box;
-    }
-
-    .early-access h2 {
-      margin: 0 0 10px;
-      font-size: clamp(1.5rem, 3vw, 2.25rem);
-    }
-
-    .early-access p {
-      margin: 0 0 16px;
-      font-size: 1rem;
-      line-height: 1.5;
-    }
-
-    .early-access-form {
-      display: flex;
-      gap: 10px;
-    }
-
-    .early-access input[type="email"] {
-      flex: 1;
-      min-width: 0;
-      padding: 13px 14px;
-      border: 1px solid rgba(255,255,255,0.35);
-      border-radius: 8px;
-      background: white;
-      color: #111;
-      font: inherit;
-    }
-
-    .early-access button {
-      padding: 13px 18px;
-      border: 0;
-      border-radius: 8px;
-      background: white;
-      color: #111;
-      font: inherit;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    .early-access button:hover {
-      background: #e8e8e8;
-    }
-
-    @media (max-width: 600px) {
-      .hero {
-        align-items: center;
-      }
-
-      .early-access-form {
-        flex-direction: column;
-      }
-    }
-
-    @keyframes fadeUp {
-      from {
-        opacity: 0;
-        transform: translateY(40px);
-      }
-
-      to {
-        opacity: 0.7;
-        transform: translateY(0);
-      }
-    }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Overview Effect Technologies</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Michroma&family=Space+Grotesk:wght@300;400;500&display=swap">
+<style>
+body{margin:0;background:#04060b}
+a{color:#eef3ff;text-decoration:none}a:hover{color:#8fd8ff}
+.links{display:flex;gap:36px;align-items:center}
+.burger{display:none}
+.btn{display:inline-flex;align-items:center;gap:14px;min-height:52px;padding:0 30px;border:1px solid rgba(238,243,255,.7);font-size:13px;letter-spacing:.2em;text-transform:uppercase;transition:background .25s,color .25s}
+.btn:hover{background:#eef3ff;color:#04060b}
+.drift{animation:drift 14s ease-in-out infinite alternate}
+.spin{transform-origin:1040px 400px;animation:spin 90s linear infinite}
+@keyframes drift{from{transform:translateY(0)}to{transform:translateY(-14px)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media (max-width:800px){.links{display:none}.burger{display:flex}.stats{grid-template-columns:minmax(0,1fr)!important}}
+@media (prefers-reduced-motion:reduce){.drift,.spin{animation:none}}
+html{scroll-behavior:smooth}
+@media (max-width:800px){.orbit{opacity:.25!important}}
+#mobile[hidden]{display:none!important}
+@media (min-width:801px){#mobile{display:none!important}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
 </head>
-
 <body>
-  <section class="hero">
-    <div class="content">
-      <h1>Overview Effect Technologies</h1>
-      <div>
-        <h2>A new journey begins</h2>
-        <p>
-          Humanity stands at the edge of a new era — where technology,
-          imagination, and exploration reshape the future of our world.
-        </p>
-      </div>
-      <p>
-        Explore the future beyond the horizon.
-      </p>
+<div style="background: #04060b; color: #eef3ff; font-family: 'Space Grotesk', sans-serif; overflow: hidden">
 
-      <section class="early-access" aria-labelledby="early-access-heading">
-        <h2 id="early-access-heading">Get early access</h2>
-        <p>Join the journey and be among the first to hear about upcoming releases.</p>
-        <form class="early-access-form" action="mailto:myemail@www.com" method="post" enctype="text/plain">
-          <label for="early-access-email" hidden>Email address</label>
-          <input
-            id="early-access-email"
-            type="email"
-            name="email"
-            placeholder="Email address"
-            autocomplete="email"
-            required
-          >
-          <button type="submit">Join</button>
-        </form>
-      </section>
-    </div>
-  </section>
+<section id="top" style="position: relative; min-height: 860px; display: flex; flex-direction: column">
+<svg aria-hidden="true" viewBox="0 0 1440 860" preserveAspectRatio="xMidYMid slice" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%">
+<defs>
+<radialGradient id="planet" cx="50%" cy="0%" r="65%"><stop offset="0" stop-color="#123a63"></stop><stop offset="0.45" stop-color="#081a30"></stop><stop offset="1" stop-color="#04060b"></stop></radialGradient>
+<radialGradient id="halo" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#4fc3ff" stop-opacity="0.45"></stop><stop offset="1" stop-color="#4fc3ff" stop-opacity="0"></stop></radialGradient>
+<pattern id="stars" width="240" height="220" patternUnits="userSpaceOnUse"><g fill="#cfe4ff"><circle cx="20" cy="30" r="1.2"></circle><circle cx="130" cy="14" r="0.7"></circle><circle cx="201" cy="88" r="1"></circle><circle cx="73" cy="121" r="0.6"></circle><circle cx="166" cy="170" r="1.4"></circle><circle cx="38" cy="196" r="0.8"></circle></g></pattern>
+</defs>
+<rect width="1440" height="860" fill="url(#stars)" opacity="0.6"></rect>
+<ellipse cx="720" cy="660" rx="900" ry="190" fill="url(#halo)"></ellipse>
+<circle cx="720" cy="2260" r="1620" fill="url(#planet)" stroke="#9bdcff" stroke-width="2"></circle>
+<g fill="none" stroke="#6fbfff" stroke-opacity="0.16">
+<ellipse cx="720" cy="2260" rx="1250" ry="1620"></ellipse><ellipse cx="720" cy="2260" rx="800" ry="1620"></ellipse><ellipse cx="720" cy="2260" rx="300" ry="1620"></ellipse>
+</g>
+<path class="drift" d="M-40 610 Q 620 190 1480 330" fill="none" stroke="#8fd8ff" stroke-opacity="0.55" stroke-dasharray="2 8"></path>
+<g class="drift"><circle cx="1050" cy="313" r="4" fill="#ffffff"></circle><circle cx="1050" cy="313" r="13" fill="none" stroke="#8fd8ff"></circle></g>
+</svg>
 
-  <!--
-  <div class="qr-section">
-    <img
-      class="qr-image"
-      src="images/Screenshot 2026-05-07 082957.png"
-      alt="QR Code"
-    >
-    <div class="qr-text">Scan to download the new app</div>
-  </div>
-  -->
+<header style="position: relative; display: flex; justify-content: space-between; align-items: center; padding: 28px 6%">
+<a href="#top" style="font-family: 'Michroma', sans-serif; font-size: 20px; letter-spacing: 0.4em; min-height: 44px; display: flex; align-items: center">Overview Effect Technologies</a>
+<nav class="links" aria-label="Main" style="font-size: 13px; letter-spacing: 0.2em; text-transform: uppercase">
+<a href="#mission">Mission</a>
+<a href="#technology">Technology</a>
+<a href="#vision">Vision</a>
+<a href="#contact">Contact</a>
+</nav>
+<button class="burger" type="button" id="burger" aria-controls="mobile" aria-label="Menu" aria-expanded="false" style="width: 44px; height: 44px; align-items: center; justify-content: center; background: transparent; border: 0; color: #eef3ff; cursor: pointer">
+<svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path d="M3 7h18M3 12h18M3 17h18"></path></svg>
+</button>
+</header>
+<nav id="mobile" hidden aria-label="Mobile" style="position: relative; display: flex; flex-direction: column; padding: 8px 6% 20px; background: #04060b; text-transform: uppercase; letter-spacing: 0.2em; font-size: 14px">
+<a href="#mission" style="padding: 14px 0">Mission</a>
+<a href="#technology" style="padding: 14px 0">Technology</a>
+<a href="#vision" style="padding: 14px 0">Vision</a>
+<a href="#contact" style="padding: 14px 0">Contact</a>
+</nav>
+
+<div style="position: relative; flex-grow: 1; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; gap: 28px; padding: 40px 6% 200px">
+<div style="font-size: 13px; letter-spacing: 0.4em; text-transform: uppercase; color: #8fd8ff">Introducing Overview Effect Technologies</div>
+<h1 style="margin: 0; font-family: 'Michroma', sans-serif; font-weight: 400; font-size: clamp(34px, 6vw, 84px); line-height: 1.2; text-transform: uppercase">Create for<br>the future</h1>
+<p style="margin: 0; max-width: 560px; font-size: 19px; font-weight: 300; line-height: 1.6; color: #b9c6dc">A new platform to change the course of humanity.</p>
+<a class="btn" href="#mission">Explore <span aria-hidden="true">&#8594;</span></a>
+</div>
+</section>
+
+<section id="mission" style="position: relative; min-height: 720px; display: flex; align-items: center; border-top: 1px solid #1a2438">
+<svg class="orbit" aria-hidden="true" viewBox="0 0 1440 800" preserveAspectRatio="xMaxYMid slice" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; opacity: 0.75">
+<g fill="none" stroke="#4f8fd0" stroke-opacity="0.5"><circle cx="1040" cy="400" r="130"></circle><circle cx="1040" cy="400" r="220" stroke-dasharray="3 9"></circle><circle cx="1040" cy="400" r="320" stroke-opacity="0.25"></circle></g>
+<circle cx="1040" cy="400" r="62" fill="#0d2a4a" stroke="#9bdcff"></circle>
+<g class="spin" fill="#eef3ff"><circle cx="1170" cy="400" r="6"></circle><circle cx="1040" cy="180" r="4"></circle><circle cx="720" cy="400" r="3"></circle></g>
+</svg>
+<div style="position: relative; padding: 96px 6%; display: flex; flex-direction: column; align-items: flex-start; gap: 24px; max-width: 560px">
+<div style="font-size: 13px; letter-spacing: 0.4em; color: #8fd8ff">01 / MISSION</div>
+<h2 style="margin: 0; font-family: 'Michroma', sans-serif; font-weight: 400; font-size: clamp(26px, 3.6vw, 48px); line-height: 1.35; text-transform: uppercase">Why we exist</h2>
+<p style="margin: 0; font-size: 18px; font-weight: 300; line-height: 1.7; color: #b9c6dc">The future needs guardrails.</p>
+<a class="btn" href="#technology">How it works</a>
+</div>
+</section>
+
+<section id="technology" style="min-height: 720px; box-sizing: border-box; padding: 112px 6%; display: flex; flex-direction: column; justify-content: center; gap: 56px; background: #080d18; border-top: 1px solid #1a2438">
+<div style="display: flex; flex-direction: column; gap: 24px">
+<div style="font-size: 13px; letter-spacing: 0.4em; color: #8fd8ff">02 / TECHNOLOGY</div>
+<h2 style="margin: 0; font-family: 'Michroma', sans-serif; font-weight: 400; font-size: clamp(26px, 3.6vw, 48px); line-height: 1.35; text-transform: uppercase">Engineered to<br>advance and evolve.</h2>
+</div>
+<div class="stats" style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px">
+<div style="border-top: 1px solid #3b5880; padding-top: 28px; display: flex; flex-direction: column; gap: 16px">
+<svg aria-hidden="true" width="48" height="48" viewBox="0 0 48 48" fill="none" stroke="#8fd8ff" stroke-width="1.5"><path d="M24 4l18 10v20L24 44 6 34V14zM6 14l18 10 18-10M24 24v20"></path></svg>
+<h3 style="margin: 0; font-size: 24px; font-weight: 500">Core</h3>
+<p style="margin: 0; line-height: 1.7; color: #b9c6dc">Delivering content to inspire.</p>
+</div>
+<div style="border-top: 1px solid #3b5880; padding-top: 28px; display: flex; flex-direction: column; gap: 16px">
+<svg aria-hidden="true" width="48" height="48" viewBox="0 0 48 48" fill="none" stroke="#8fd8ff" stroke-width="1.5"><circle cx="24" cy="24" r="6"></circle><circle cx="24" cy="24" r="19" stroke-dasharray="4 5"></circle><path d="M24 5v13M24 30v13"></path></svg>
+<h3 style="margin: 0; font-size: 24px; font-weight: 500">Platform</h3>
+<p style="margin: 0; line-height: 1.7; color: #b9c6dc">What connects it all, or the way customers use it day to day.</p>
+</div>
+<div style="border-top: 1px solid #3b5880; padding-top: 28px; display: flex; flex-direction: column; gap: 16px">
+<svg aria-hidden="true" width="48" height="48" viewBox="0 0 48 48" fill="none" stroke="#8fd8ff" stroke-width="1.5"><path d="M6 40L20 24l9 8L43 9M31 9h12v12"></path></svg>
+<h3 style="margin: 0; font-size: 24px; font-weight: 500">Scale</h3>
+<p style="margin: 0; line-height: 1.7; color: #b9c6dc">Exponential positivity.</p>
+</div>
+</div>
+</section>
+
+<section id="vision" style="position: relative; min-height: 720px; display: flex; flex-direction: column; justify-content: flex-end; border-top: 1px solid #1a2438">
+<svg aria-hidden="true" viewBox="0 0 1440 720" preserveAspectRatio="xMidYMid slice" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%">
+<circle cx="720" cy="360" r="170" fill="#0b2442"></circle>
+<circle cx="720" cy="360" r="170" fill="none" stroke="#9bdcff"></circle>
+<rect y="360" width="1440" height="360" fill="#04060b"></rect>
+<g stroke="#4f8fd0" stroke-opacity="0.35" fill="none"><path d="M0 360H1440M0 384H1440M0 420H1440M0 476H1440M0 560H1440M0 690H1440"></path><path d="M720 360L-600 720M720 360L-160 720M720 360L280 720M720 360L610 720M720 360L830 720M720 360L1160 720M720 360L1600 720M720 360L2040 720"></path></g>
+</svg>
+<div style="position: relative; padding: 96px 6% 72px; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 24px; background: linear-gradient(rgba(4,6,11,0), #04060b 45%)">
+<div style="font-size: 13px; letter-spacing: 0.4em; color: #8fd8ff">03 / VISION</div>
+<h2 style="margin: 0; font-family: 'Michroma', sans-serif; font-weight: 400; font-size: clamp(26px, 3.6vw, 48px); line-height: 1.35; text-transform: uppercase">The horizon ahead</h2>
+<p style="margin: 0; max-width: 560px; font-size: 18px; font-weight: 300; line-height: 1.7; color: #b9c6dc">To interact in positive ways to inspire the collective.</p>
+<a class="btn" href="#contact">Get in touch</a>
+</div>
+</section>
+
+<footer id="contact" style="padding: 96px 6% 40px; border-top: 1px solid #1a2438; display: flex; flex-direction: column; gap: 56px">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 32px">
+<h2 style="margin: 0; font-family: 'Michroma', sans-serif; font-weight: 400; font-size: clamp(22px, 2.6vw, 34px); text-transform: uppercase">Join the journey</h2>
+<a class="btn" href="mailto:hello@example.com">hello@example.com</a>
+</div>
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; font-size: 13px; letter-spacing: 0.15em; color: #8d9bb5">
+<span>&#169; 2026 Overview Effect Technologies</span>
+<a href="#top" style="min-height: 44px">BACK TO TOP</a>
+</div>
+</footer>
+</div>
+<script>
+var b=document.getElementById('burger'),m=document.getElementById('mobile');
+function set(o){m.hidden=!o;b.setAttribute('aria-expanded',o)}
+b.addEventListener('click',function(){set(m.hidden)});
+m.addEventListener('click',function(e){if(e.target.closest('a'))set(false)});
+</script>
 </body>
 </html>
